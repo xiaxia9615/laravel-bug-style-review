@@ -1,0 +1,35 @@
+name: 误报报告
+description: 提交一个误报报告，帮助改进检查清单的准确性
+title: "[误报] "
+labels: [false-positive]
+body:
+  - type: textarea
+    id: code
+    attributes:
+      label: 被审查的代码
+      render: php
+    validations:
+      required: true
+  - type: textarea
+    id: reported-issue
+    attributes:
+      label: 技能报告的问题
+    validations:
+      required: true
+  - type: textarea
+    id: actual-reason
+    attributes:
+      label: 实际原因
+    validations:
+      required: true
+  - type: dropdown
+    id: severity
+    attributes:
+      label: 误报的严重级别
+      options:
+        - critical
+        - high
+        - medium
+        - low
+    validations:
+      required: true

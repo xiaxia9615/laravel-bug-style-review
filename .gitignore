@@ -1,0 +1,12 @@
+reports/
+*.zip
+*.tar.gz
+.DS_Store
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+vendor/
+node_modules/
+.env
+.env.local
