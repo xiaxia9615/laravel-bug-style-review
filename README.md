@@ -1,75 +1,18 @@
-# Laravel Bug & Style Review
+# Laravel Bug & Style Review 🛡️
 
-<div align="center">
+一套面向 AI 大模型（Claude/GPT）的企业级 Laravel 代码审查技能包。
 
-![License](https://img.shields.io/badge/license-MIT-blue)
-![Laravel](https://img.shields.io/badge/Laravel-13+-red)
-![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen)
+## 💡 解决什么痛点？
 
-**AI 驱动的 Laravel 代码审查技能包 — 自动发现 Bug、安全漏洞与写法问题**
+传统 AI 写代码或审查代码时，经常忽略金融级安全底线（如：支付回调伪造、Mock网关漏拦截、API版本错位）。本项目提供了一套结构化的 `Skill` 规则，让 AI 秒变资深安全架构师。
 
-[快速开始](#快速开始) • [文档](#文档) • [贡献](./CONTRIBUTING.md) • [报告误报](https://github.com/xiaxia9615/laravel-bug-style-review/issues/new/choose)
+## 🚀 核心能力
 
-</div>
+- **支付回调审计**：强制校验签名、金额、幂等与并发锁。
+- **Mock 网关防御**：自动拦截生产环境的测试网关。
+- **API 契约对齐**：杜绝前后端路径版本不一致。
+- **Laravel 规范**：覆盖 SQL 注入、N+1、授权缺失等常见问题。
 
-## 简介
+## 📖 如何使用
 
-**Laravel Bug & Style Review** 是一个开源的 AI 代码审查技能包。它不是一个 CLI 工具，而是一套**结构化的审查指令**（Skill），配合任意 LLM（Claude、GPT 等）即可对 Laravel 代码变更进行自动审查。
-
-### 它能做什么
-
-| 能力 | 说明 |
-|:---|:---|
-| 🔴 **安全漏洞** | SQL 注入、XSS、SHA1 密码、硬编码凭据、批量赋值 |
-| 🟠 **逻辑 Bug** | N+1 查询、缺少事务、队列幂等性、授权缺失 |
-| 🟡 **写法规范** | Pint 风格、类型安全、注释噪声、命名一致性 |
-| 🔧 **自动修复** | 高置信度问题附带修复代码示例 |
-| 🚦 **CI 门禁** | strict / advisory 双模式，输出 JSON 供 CI 解析阻断 |
-| 📊 **趋势追踪** | 定时扫描，周对比 + 月报，问题数趋势可视化 |
-
-## 快速开始
-
-### 前置要求
-
-- PHP 8.2+ / Laravel 13+ 项目
-- 一个 LLM API Key（Anthropic / OpenAI / 其他）
-- （可选）`pint`、`phpstan`、`larascan` — 工具齐全时启用 strict 模式
-
-### 方式一：作为 GitHub Actions 使用
-
-```yaml
-name: Laravel Code Review
-on: [pull_request]
-jobs:
-  review:
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-      - name: Run Laravel Review
-        uses: xiaxia9615/laravel-bug-style-review@v1
-        env:
-          LLM_API_KEY: ${{ secrets.LLM_API_KEY }}
-方式二：手动集成
-将 skills/ 目录放入你的项目：
-
-your-project/
-├── skills/
-│   └── laravel-bug-style-review/
-│       ├── SKILL.md
-│       └── references/
-│           ├── bug-checklist.md
-│           ├── style-checklist.md
-│           └── auto-fix.md
-输出示例
-门禁决策 JSON（CI 可解析）
-{
-  "gate": {
-    "decision": "fail",
-    "mode": "advisory",
-    "blocking": false,
-    "summary": { "critical": 3, "high": 6, "medium": 2, "low": 0 },
-    "fail_reasons": ["密码安全 — UserController.php:26"]
-  }
-}
+将 `skills/laravel-bug-style-review/SKILL.md` 喂给你的 AI Agent（Cursor, Claude 等），或在系统 Prompt 中引入 `references/bug-checklist.md`，即可开启严苛审查。
