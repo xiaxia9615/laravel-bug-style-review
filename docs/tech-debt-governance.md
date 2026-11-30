@@ -1,4 +1,4 @@
-> 本文档为治理框架模板；本项目实际债务以主项目 docs/tech-debt.md 为准。
+> 本项目实际债务以 docs/tech-debt.md 为准。
 
 # 技术债治理机制（Tech Debt Governance）
 
