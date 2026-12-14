@@ -4,6 +4,9 @@ display_name: Laravel 13 代码审查
 display_name_en: Laravel 13 Bug & Style Review
 description_zh: 审查 Laravel 13 代码中的运行时 Bug、安全漏洞与写法规范。覆盖 SQL 注入、批量赋值、授权缺失、N+1 查询、支付回调验签绕过、Mock 网关泄漏、API 版本不一致等问题。适合 CI 门禁、代码评审、上线前自查。
 description_en: Review Laravel 13 code for runtime bugs, security vulnerabilities, and style issues — covering SQL injection, mass assignment, missing authorization, N+1 queries, payment callback verification bypass, mock gateway leaks, and API version inconsistency. Suitable for CI gates, code review, and pre-release self-check.
+version: 1.0.0
+author: xiaxia9615
+
 ---
 # Laravel 13 Bug 与写法审查
 ## 目标
